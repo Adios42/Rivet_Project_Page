@@ -1,0 +1,4 @@
+# Ignored: build scripts and their intermediates stay on the server (they hold server paths)
+_build/
+__pycache__/
+.DS_Store
