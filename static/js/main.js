@@ -16,7 +16,11 @@
     var n = String(x[1]).padStart(2, '0');
     return { name: x[0], src: V + 'gallery_' + n + '.mp4', poster: I + 'poster_gallery_' + n + '.jpg' };
   });
-  var COMPARE = ['Bottle', 'Blender', 'Jewelry box', 'Soap dispenser', 'Wheelie bin'].map(function (name, i) {
+  var COMPARE = [   // clips 06-18 added 12/5: the objects of the paper's Figure S3 (Bottle is clip 01)
+    'Bottle', 'Blender', 'Jewelry box', 'Soap dispenser', 'Wheelie bin',
+    'Spray can', 'Chest', 'Ceiling fan', 'Kitchen pot', 'Faucet', 'Bucket', 'Dumpster', 'Shopping cart', 'Pen',
+    'Range hood', 'Stovetop', 'Toaster oven', 'Toaster'
+  ].map(function (name, i) {
     var n = String(i + 1).padStart(2, '0');
     return { name: name, src: V + 'compare_' + n + '.mp4', poster: I + 'poster_compare_' + n + '.jpg' };
   });
