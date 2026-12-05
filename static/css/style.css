@@ -241,8 +241,7 @@ h3.sub { font: 600 1.16rem/1.3 var(--serif); margin: 2.4em 0 0.7em; text-align: 
   background: #fff; box-shadow: 0 0 0 1px var(--line); color: var(--ink-2); font: 500 13px/1 var(--sans); cursor: pointer;
 }
 .copy:hover { color: var(--ink); }
-.foot { margin-top: clamp(56px, 8vw, 96px); padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; text-align: center; }
-.foot p { margin: 0; }
+main { padding-bottom: clamp(72px, 10vw, 120px); }   /* 12/5: no footer any more (user), the page ends with space */
 
 /* ---------- lightbox ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(18, 20, 24, 0.9); display: flex; }
