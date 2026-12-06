@@ -7,23 +7,22 @@
   'use strict';
 
   var V = 'static/videos/', I = 'static/images/';
+  var CLIPV = '?v=20261206';       /* bump when clips are rebuilt under the same names, so browsers fetch them again */
+  function clip(kind, name, k) {
+    var n = String(k).padStart(2, '0');
+    return { name: name, src: V + kind + '_' + n + '.mp4' + CLIPV, poster: I + 'poster_' + kind + '_' + n + '.jpg' + CLIPV };
+  }
   var GALLERY = [   // [name, clip number]; clips 13-20 added 12/5, the Lightwheel objects (Stove, Toaster) go last
     ['Jewelry box', 1], ['Storage bench', 2], ['Coffee table', 3], ['Eyeglasses', 4], ['Bottle', 5], ['Blender', 6],
     ['Soap dispenser', 7], ['Makeup mirror', 8], ['Ceiling fan', 9], ['Desk fan', 10], ['Wheelie bin', 11],
     ['Faucet', 13], ['Kitchen pot', 14], ['Switch', 15], ['USB drive', 16], ['Toilet', 17], ['Folding chair', 18],
     ['Remote', 19], ['Stove', 20], ['Toaster', 12]
-  ].map(function (x) {
-    var n = String(x[1]).padStart(2, '0');
-    return { name: x[0], src: V + 'gallery_' + n + '.mp4', poster: I + 'poster_gallery_' + n + '.jpg' };
-  });
-  var COMPARE = [   // clips 06-18 added 12/5: the objects of the paper's Figure S3 (Bottle is clip 01)
-    'Bottle', 'Blender', 'Jewelry box', 'Soap dispenser', 'Wheelie bin',
-    'Spray can', 'Chest', 'Ceiling fan', 'Kitchen pot', 'Faucet', 'Bucket', 'Dumpster', 'Shopping cart', 'Pen',
-    'Range hood', 'Stovetop', 'Toaster oven', 'Toaster'
-  ].map(function (name, i) {
-    var n = String(i + 1).padStart(2, '0');
-    return { name: name, src: V + 'compare_' + n + '.mp4', poster: I + 'poster_compare_' + n + '.jpg' };
-  });
+  ].map(function (x) { return clip('gallery', x[0], x[1]); });
+  var COMPARE = [   // [name, clip number]; 06-18 are the paper's Figure S3 objects (12/6: no pen / toaster oven)
+    ['Bottle', 1], ['Blender', 2], ['Jewelry box', 3], ['Soap dispenser', 4], ['Wheelie bin', 5],
+    ['Spray can', 6], ['Stapler', 7], ['Ceiling fan', 8], ['Kitchen pot', 9], ['Faucet', 10], ['Bucket', 11],
+    ['Dumpster', 12], ['Shopping cart', 13], ['Range hood', 15], ['Stovetop', 16], ['Toaster', 18]
+  ].map(function (x) { return clip('compare', x[0], x[1]); });
   var ROBOT = [
     { id: 'drawer_1', name: 'Nightstand', say: 'close the drawer', speed: 2 },
     { id: 'drawer_2', name: 'Storage cabinet', say: 'close the drawer', speed: 2 },
